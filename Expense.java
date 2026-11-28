@@ -6,10 +6,10 @@ import java.util.Locale;
 
 /* Class for a single expense in the ledger
 * @author Gabriel Rodriguez
-* @version 22-Nov-26
+* @version 28-Nov-26
 */
 public class Expense {
-    private NumberFormat GLOBAL_CURR = NumberFormat.getCurrencyInstance(Locale.US);
+    private static NumberFormat GLOBAL_CURR = NumberFormat.getCurrencyInstance(Locale.US);
     private String name;
     private String description;
     private double amount;
@@ -68,7 +68,7 @@ public class Expense {
     }
 
     //Get correct formatting for given currency
-    public String formatCurrency(double value) {
+    public static String formatCurrency(double value) {
         return GLOBAL_CURR.format(value);
     }
 

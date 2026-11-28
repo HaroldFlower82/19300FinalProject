@@ -3,7 +3,7 @@ import java.time.format.DateTimeParseException;
 
 /* Main class for the Expense Manager application. This is where the program starts.
 * @author Gabriel Rodriguez
-* @version 27-Nov-26
+* @version 28-Nov-26
 */
 public class Main {
     private static final String DATA_CSV = "expenses.csv";
@@ -89,16 +89,79 @@ public class Main {
 
     //Delete an expense
     private static void deleteExpense() {
+        if (EXPENSE_MANAGER.size() == 0) {
+            IO.println("\nNo expenses to delete.");
+            return;
+        }
 
+        viewExpenses();
+        int userChoice = promptInteger("Enter the number of the expense to delete (or 0 to cancel): ");
+        if (userChoice == 0) {
+            IO.println("Deletion cancelled.");
+            return;
+        }
+
+        Expense e = EXPENSE_MANAGER.getExpense(userChoice);
+        if (e == null) {
+            IO.println("Could not find expense with that index.");
+            return;
+        }
+
+        EXPENSE_MANAGER.deleteExpense(userChoice);
+        IO.println("Expense deleted successfully!");
     }
     //Edit an expense
     private static void editExpense() {
+        if (EXPENSE_MANAGER.size() == 0) {
+            IO.println("\nNo expenses to edit.");
+            return;
+        }
+        viewExpenses();
+        int userChoice = promptInteger("Enter the number of the expense to edit (or 0 to cancel): ");
+        if (userChoice == 0) {
+            IO.println("Edit cancelled.");
+            return;
+        }
 
+        Expense e = EXPENSE_MANAGER.getExpense(userChoice);
+        if (e == null) {
+            IO.println("Could not find expense with that index.");
+            return;
+        }
+        IO.println("Press enter to maintain value for current field.");
+
+        //Modify expense fields
+        String newName = promptGeneral("Name [" + e.getName() + "]: ");
+        if (!newName.equals("Empty")) {
+            e.setName(newName);
+        }
+
+        String newDescription = promptGeneral("Description [" + e.getDescription() + "]: ");
+        if (!newDescription.equals("Empty")) {
+            e.setDescription(newDescription);
+        }
+
+        double newAmount = promptDouble("Amount [" + e.getAmount() + "]: ");
+        if (newAmount != 0.0) {
+            e.setAmount(newAmount);
+        }
+
+        String newCategory = promptGeneral("Category [" + e.getCategory() + "]: ");
+        if (!newCategory.equals("Empty")) {
+            e.setCategory(newCategory);
+        }
+
+        LocalDate newDate = promptDate("Date [" + e.getDate() + "]: ", e.getDate());
+        e.setDate(newDate);
+
+        IO.println("Expense updated successfully!");
     }
     
     //View total of all expenses
     private static void viewFullTotal() {
-
+        IO.println("\n=== Total Spending ===");
+        double total = EXPENSE_MANAGER.calculateTotal();
+        IO.println(Expense.formatCurrency(total));
     }
 
     //View total of expenses in a category
@@ -127,6 +190,25 @@ public class Main {
             txt = txt.replace("$", "").replace(",", "");
             try {
                 double amount = Double.parseDouble(txt);
+                if (amount >= 0) {
+                    return amount;
+                } else {
+                    IO.println("Amount cannot be negative. Please try again.");
+                }
+            } catch (NumberFormatException e) {
+                IO.println("Invalid number. Please try again.");
+            }
+        }
+    }
+
+    private static int promptInteger(String prompt) {
+        while (true) {
+            String txt = IO.readln(prompt);
+            if (txt == null) {
+                return 0;
+            }
+            try {
+                int amount = Integer.parseInt(txt);
                 if (amount >= 0) {
                     return amount;
                 } else {
