@@ -42,3 +42,8 @@ Development environment: Visual Studio Code
 5. Implement expense categories and deletion.
 6. Implement calculations of different totals.
 7. Add file storage and test the fully completed program.
+
+## GitHub Link
+https://github.com/HaroldFlower82/19300FinalProject
+
+![meirl.PNG](meirl.PNG)
