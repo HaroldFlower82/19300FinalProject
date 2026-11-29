@@ -1,10 +1,11 @@
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 /* Main class for the Expense Manager application. This is where the program starts.
 * @author Gabriel Rodriguez
-* @version 28-Nov-26
+* @version 29-Nov-26
 */
 public class Main {
     private static final String DATA_CSV = "expenses.csv";
@@ -12,12 +13,15 @@ public class Main {
     public static void main(String[] args) {
         IO.println("=== Personal Expense Tracker ===");
         
-        /*try {
-        * Load expenses from CSV file (NOT IMPLEMENTED YET)
-        * } catch (IOException e) {
-        *    IO.println("Could not read " + DATA_CSV + ": " + e.getMessage());
-        * }
-        */
+        try {
+            int skipped = EXPENSE_MANAGER.loadFromFile(DATA_CSV);
+            IO.println("Loaded " + EXPENSE_MANAGER.size() + " expense(s) from " + DATA_CSV + ".");
+            if (skipped > 0) {
+                IO.println("(Skipped " + skipped + " unreadable line(s).)");
+            }
+        } catch (IOException e) {
+           IO.println("Could not read " + DATA_CSV + ": " + e.getMessage());
+        }
 
         //Menu loop
         while (true) {
@@ -44,6 +48,13 @@ public class Main {
             } else {
                 IO.println("\nPlease enter a number from 1 - 7.");
             }
+        }
+
+        try {
+            EXPENSE_MANAGER.saveToFile(DATA_CSV);
+            IO.println("Saved " + EXPENSE_MANAGER.size() + " expense(s) to " + DATA_CSV + ".");
+        } catch (IOException e) {
+            IO.println("ERROR: could not save expenses: " + e.getMessage());
         }
 
         IO.println("\nThank you for using the Personal Expense Tracker!");
