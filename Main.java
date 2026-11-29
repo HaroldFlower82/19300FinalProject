@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 
 /* Main class for the Expense Manager application. This is where the program starts.
 * @author Gabriel Rodriguez
@@ -166,7 +167,29 @@ public class Main {
 
     //View total of expenses in a category
     private static void viewCategoricalTotal() {
+        IO.println("\n=== Total Spending by Category ===");
+        if (EXPENSE_MANAGER.size() == 0) {
+            IO.println("\nNo expenses recorded yet.");
+            return;
+        }
 
+        ArrayList<String> categories = new ArrayList<>();
+        ArrayList<Double> totals = new ArrayList<>();
+        for (Expense e : EXPENSE_MANAGER.getAllExpenses()) {
+            int index = findCategory(categories, e.getCategory());
+            if (index == -1) {
+                categories.add(e.getCategory());
+                totals.add(e.getAmount());
+            } else {
+                totals.set(index, totals.get(index) + e.getAmount());
+            }
+        }
+
+        for (int i = 0; i < categories.size(); i++) {
+            IO.println(String.format("%-15s %12s", categories.get(i), Expense.formatCurrency(totals.get(i))));
+        }
+        IO.println("-------------------------------");
+        IO.println(String.format("%-15s %12s", "TOTAL", Expense.formatCurrency(EXPENSE_MANAGER.calculateTotal())));
     }
 
     //Prompts for user input facilitation
@@ -232,5 +255,15 @@ public class Main {
                 IO.println("Invalid date format. Please use YYYY-MM-DD.");
             }
         }
+    }
+
+    //Find a category in the list
+    private static int findCategory(ArrayList<String> categories, String category) {
+        for (int i = 0; i < categories.size(); i++) {
+            if (categories.get(i).equalsIgnoreCase(category)) {
+                return i;
+            }
+        }
+        return -1;
     }
 }
