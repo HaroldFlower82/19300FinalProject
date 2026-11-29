@@ -7,10 +7,10 @@ The goal of this project is to create a Java program that helps people track the
 
 ## MVP Scope
 The first version of the program will include:
--Ability to add, edit, delete expenses
--Ability to categorize expenses
--Ability to calculate & display totals
--Ability to save expenses to a file and open the same info later.
+- [x] 1. Ability to add, edit, delete expenses
+- [x] 2. Ability to categorize expenses
+- [x] 3. Ability to calculate & display totals
+- [x] 4. Ability to save expenses to a file and open the same info later.
 
 ## Future Plans (V2.0+)
 Features I would like to add later but probably won't:
@@ -35,13 +35,13 @@ Development environment: Visual Studio Code
 -Expenses are saved to a CSV file when the program exits.
 
 ## Chunked Build Plan
-1. Set up GitHub repository and Java project with a proper README file.
-2. Create an Expense class with defined attributes, accessor/mutator methods, and a constructor.
-3. Build a command-line menu.
-4. Implement adding/viewing expenses.
-5. Implement expense categories and deletion.
-6. Implement calculations of different totals.
-7. Add file storage and test the fully completed program.
+- [x] 1. Set up GitHub repository and Java project with a proper README file.
+- [x] 2. Create an Expense class with defined attributes, accessor/mutator methods, and a constructor.
+- [x] 3. Build a command-line menu.
+- [x] 4. Implement adding/viewing expenses.
+- [x] 5. Implement expense categories and deletion.
+- [x] 6. Implement calculations of different totals.
+- [x] 7. Add file storage and test the fully completed program.
 
 ## GitHub Link
 https://github.com/HaroldFlower82/19300FinalProject
