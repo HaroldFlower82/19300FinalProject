@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
@@ -28,7 +29,7 @@ public class Main {
             printMenu();
             String choice = IO.readln("Enter your choice: ");
             if (choice == null) {
-                IO.println("\nPlease enter a number from 1 - 6.");
+                IO.println("\nPlease enter a number from 1 - 8.");
             }
 
             if (choice.equals("1")) {
@@ -44,9 +45,11 @@ public class Main {
             } else if (choice.equals("6")) {
                 viewCategoricalTotal();
             } else if (choice.equals("7")) {
+                monthlySummaries();
+            } else if (choice.equals("8")) {
                 break;
             } else {
-                IO.println("\nPlease enter a number from 1 - 7.");
+                IO.println("\nPlease enter a number from 1 - 8.");
             }
         }
 
@@ -69,7 +72,8 @@ public class Main {
         IO.println("4. Edit expense");
         IO.println("5. View total");
         IO.println("6. View totals by category");
-        IO.println("7. Exit");
+        IO.println("7. View totals by month");
+        IO.println("8. Exit");
     }
 
     //Adds an expense to the ledger
@@ -201,6 +205,24 @@ public class Main {
         }
         IO.println("-------------------------------");
         IO.println(String.format("%-15s %12s", "TOTAL", Expense.formatCurrency(EXPENSE_MANAGER.calculateTotal())));
+    }
+
+    private static void monthlySummaries() {
+        IO.println("\n=== Total Spending by Month ===");
+        if (EXPENSE_MANAGER.size() == 0) {
+            IO.println("\nNo expenses recorded yet.");
+            return;
+        }
+
+        ArrayList<YearMonth> months = EXPENSE_MANAGER.getMonthsWithExpenses();
+        for (YearMonth month : months) {
+            double total = EXPENSE_MANAGER.calculateMonthTotal(month);
+            int expenseCount = EXPENSE_MANAGER.getExpensesInMonth(month).size();
+            IO.println(String.format("%-10s %12s (%d expense(s))",
+            month, Expense.formatCurrency(total),expenseCount));
+        }
+        IO.println("----------------------------");
+        IO.println(String.format("%-10s %12s", "TOTAL", Expense.formatCurrency(EXPENSE_MANAGER.calculateTotal())));
     }
 
     //Prompts for user input facilitation

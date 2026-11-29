@@ -5,10 +5,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.time.YearMonth;
 
 /* Class for the expense manager, which manages a list of expenses and provides methods to manipulate them.
 * @author Gabriel Rodriguez
-* @version 27-Nov-26
+* @version 29-Nov-26
 */
 public class ExpenseManager {
     private static String HEADER = "name,description,amount,category,date";
@@ -57,6 +58,34 @@ public class ExpenseManager {
             if (e.getCategory().equalsIgnoreCase(category)) {
                 total += e.getAmount();
             }
+        }
+        return total;
+    }
+
+    //Monthly expense calculation methods
+    public ArrayList<YearMonth> getMonthsWithExpenses() {
+        ArrayList<YearMonth> months = new ArrayList<>();
+        for (Expense e : expenses) {
+            YearMonth month = YearMonth.from(e.getDate());
+            if (!months.contains(month)) {
+                months.add(month);
+            }
+        }
+        return months;
+    }
+    public ArrayList<Expense> getExpensesInMonth(YearMonth month) {
+        ArrayList<Expense> totalExpenses = new ArrayList<>();
+        for (Expense e : expenses) {
+            if (YearMonth.from(e.getDate()).equals(month)) {
+                totalExpenses.add(e);
+            }
+        }
+        return totalExpenses;
+    }
+    public double calculateMonthTotal(YearMonth month) {
+        double total = 0;
+        for (Expense e : getExpensesInMonth(month)) {
+            total += e.getAmount();
         }
         return total;
     }
